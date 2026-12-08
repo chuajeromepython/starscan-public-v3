@@ -107,7 +107,7 @@ To get what the old summary describes:
 1. In `CameraActivity`, set `GUIDE_SQUARE_MODE_ENABLED = false` so non-ArUco scans use the whole-frame detector.
 2. In `DashboardActivity`, make a camera-mode option call `launchCamera(true, false)` so `EXTRA_FIXED_MOUNT_MODE` is `true`. `PREF_FIXED_MOUNT_MODE` is still defined there, unused.
 3. Rename the dialog options so the labels match the behavior.
-4. Test with the phone mounted at its real height, on real ZPH40 and ZPH60 sheets, in the lighting the installation will have.
+4. Test with the phone mounted at its real height, on real FBZ40 and FBZ60 sheets, in the lighting the installation will have.
 
 Note the interactions with later work: turning guide squares off removes the on-screen guide boxes, but the tilt gate stays, because `takePhoto()` blocks capture whenever the scan is not in ArUco mode and the phone is not tilted to the supported orientation. That would be awkward for a fixed mount, so decide whether to relax it. The template orientation logic for non-ArUco captures assumes the tilt-right placement (`REQUIRED_PORTRAIT_ROTATION`). Check orientation on real captures after the change.
 

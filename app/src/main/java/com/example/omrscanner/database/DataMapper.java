@@ -196,7 +196,7 @@ public final class DataMapper {
      * @param teacherId  owning teacher — the signed-in teacher creating this key
      * @param name       display name, e.g. "Midterm Science Q1"
      * @param schoolYear e.g. "2025-2026"
-     * @param sheetType  e.g. "ZPH50"
+     * @param sheetType  e.g. "FBZ50"
      * @param answers    comma-separated answers, e.g. "A,B,C,D,..."
      */
     public static AnswerKeyEntity toAnswerKeyEntity(int teacherId, String name, String schoolYear,
@@ -208,7 +208,7 @@ public final class DataMapper {
 
     /**
      * Returns a short, human-readable label for a UI chip or spinner entry.
-     * Format: "Name · ZPH50 · 2025-2026"
+     * Format: "Name · FBZ50 · 2025-2026"
      */
     public static String answerKeyDisplayName(AnswerKeyEntity key) {
         if (key == null) return "";
@@ -312,7 +312,7 @@ public final class DataMapper {
     public static QuizEntity toQuizEntity(ActivityFolder q, String classId) {
         QuizEntity entity = new QuizEntity(q.getId(), classId, q.getName(),
                 q.getAssessmentType(), q.getExamDate());
-        entity.sheetType = q.getSheetType(); // overrides the constructor's "ZPH40" default with e.g. "ZPH40 (30 Items)"
+        entity.sheetType = q.getSheetType(); // overrides the constructor's "FBZ40" default with e.g. "FBZ40 (30 Items)"
         entity.createdAt = q.getCreatedAt() > 0 ? q.getCreatedAt() : System.currentTimeMillis();
         entity.examDateEpoch = q.getExamDateEpoch() > 0 ? q.getExamDateEpoch() : entity.createdAt;
         entity.updatedAt = System.currentTimeMillis();

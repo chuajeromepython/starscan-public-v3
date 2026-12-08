@@ -45,8 +45,8 @@ public class GridAligner {
      *
      * This is a CEILING, not a fixed value — {@link #capMargin} shrinks it per
      * axis so the window can never reach past a neighboring bubble on a
-     * tightly-packed template. On ZPH40 (row pitch ~82px at canonical scale)
-     * 40px is well inside half the pitch, so nothing changes there. On ZPH60
+     * tightly-packed template. On FBZ40 (row pitch ~82px at canonical scale)
+     * 40px is well inside half the pitch, so nothing changes there. On FBZ60
      * (row pitch ~40px at canonical scale) an uncapped 40px window is *larger
      * than the entire row spacing*, meaning the matcher can lock onto the row
      * above or below instead of the intended one whenever contrast is weak
@@ -137,7 +137,7 @@ public class GridAligner {
 
         // Per-axis margin, capped to this block's own spacing (see capMargin) —
         // this is what stops the window from reaching a neighboring row on
-        // tightly-packed templates like ZPH60.
+        // tightly-packed templates like FBZ60.
         int scaledDx = block.cols > 1 ? Math.max(1, (int) Math.round(Math.abs(block.dx) * scaleX)) : Integer.MAX_VALUE;
         int scaledDy = block.rows > 1 ? Math.max(1, (int) Math.round(Math.abs(block.dy) * scaleY)) : Integer.MAX_VALUE;
         int marginX = capMargin(scaledDx == Integer.MAX_VALUE ? SEARCH_MARGIN : scaledDx);
@@ -269,7 +269,7 @@ public class GridAligner {
         int scaledDx = Math.max(1, (int) Math.round(Math.abs(block.dx) * scaleX));
 
         // Vertical margin capped to the block's own row spacing: without this,
-        // a tightly-packed template (e.g. ZPH60, row pitch < SEARCH_MARGIN) can
+        // a tightly-packed template (e.g. FBZ60, row pitch < SEARCH_MARGIN) can
         // match this SAME row pattern one full pitch up/down, since every row
         // looks identical — silently corrupting the orientation vote. This is
         // exactly the failure the offsetY logging below was added to detect,

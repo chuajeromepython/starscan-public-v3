@@ -133,7 +133,7 @@ public class PerspectiveAligner {
      *        Agnostic Mode) come from a full-res capture that's already
      *        been pre-rotated to normal reading orientation, so they form
      *        a genuinely LANDSCAPE quad matching the sheet's actual content
-     *        shape (every ZPH template is landscape -- e.g. ZPH60 is
+     *        shape (every FBZ template is landscape -- e.g. FBZ60 is
      *        1609x1134). Forcing that quad onto the portrait 1000x1414 dst
      *        rectangle used by the geometric handheld pipeline doesn't
      *        rotate the content -- TL still maps to TL, TR to TR, etc. --

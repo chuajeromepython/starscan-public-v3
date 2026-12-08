@@ -18,7 +18,7 @@ Core scan workflow:
 6. The scan is saved, graded if an answer key is linked, and written to `Downloads/OMRScanner`.
 7. Results are uploaded to STARS from the assessment screen.
 
-Sheet types the UI offers: `ZPH40` and `ZPH60` (quizzes: `ZPH40` only). `ZPH30` and `ZPH50` templates exist but cannot be selected.
+Sheet types the UI offers: `FBZ40` and `FBZ60` (quizzes: `FBZ40` only). `FBZ30` and `FBZ50` templates exist but cannot be selected.
 
 ## Day-one setup
 
@@ -39,7 +39,7 @@ Sheet types the UI offers: `ZPH40` and `ZPH60` (quizzes: `ZPH40` only). `ZPH30` 
 3. Run on a **physical phone** with a camera. Scanning is tuned on real printed sheets, and emulators are not useful for it.
 4. **Turn off Developer Options on that phone** (or you will see a blocking dialog at launch). `MainActivity` refuses to start the app while it is on. If that blocks your debugging workflow, add a debug-build bypass.
 5. You need a STARS server and a teacher QR code to get real classes and rosters. Debug builds allow plain `http://` addresses (for example a server on your LAN). Release builds only reach `https://` servers.
-6. You also need printed ZPH40 or ZPH60 sheets. They must carry the four corner ArUco markers.
+6. You also need printed FBZ40 or FBZ60 sheets. They must carry the four corner ArUco markers.
 
 ## What to read first
 

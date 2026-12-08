@@ -750,7 +750,7 @@ public class BackupManager {
         q.classId = localClassId;
         q.name = o.optString("name", null);
         q.term = o.optString("term", null);
-        q.sheetType = o.optString("sheetType", "ZPH40");
+        q.sheetType = o.optString("sheetType", "FBZ40");
         q.examDate = o.optString("examDate", null);
         q.examDateEpoch = o.optLong("examDateEpoch", 0);
         q.createdAt = o.optLong("createdAt", System.currentTimeMillis());

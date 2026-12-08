@@ -61,8 +61,8 @@ public class BubbleScanner {
             "default", 0.45, DEFAULT_INNER_MASK_RADIUS_FACTOR, 0.15, 0.60, 0.05
     );
 
-    private static final LnrReadProfile ZPH60_LNR_PROFILE = new LnrReadProfile(
-            "ZPH60", 0.52, 0.50, 0.08, 0.60, 0.04
+    private static final LnrReadProfile FBZ60_LNR_PROFILE = new LnrReadProfile(
+            "FBZ60", 0.52, 0.50, 0.08, 0.60, 0.04
     );
 
     public ScanResult scan(Bitmap warpedBitmap, OmrTemplate template, TemplateManager templateMgr) {
@@ -426,8 +426,8 @@ public class BubbleScanner {
     }
 
     static LnrReadProfile resolveLnrReadProfile(String templateId) {
-        if ("ZPH60".equalsIgnoreCase(templateId)) {
-            return ZPH60_LNR_PROFILE;
+        if ("FBZ60".equalsIgnoreCase(templateId)) {
+            return FBZ60_LNR_PROFILE;
         }
         return DEFAULT_LNR_PROFILE;
     }

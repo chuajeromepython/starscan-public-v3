@@ -53,7 +53,7 @@ public class AnswerKeyEntity {
 
     @Nullable
     @ColumnInfo(name = "sheet_type")
-    public String sheetType; // "ZPH30" / "ZPH40" / "ZPH50" / "ZPH60"
+    public String sheetType; // "FBZ30" / "FBZ40" / "FBZ50" / "FBZ60"
 
     @Nullable
     @ColumnInfo(name = "answers")

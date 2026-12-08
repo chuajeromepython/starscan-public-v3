@@ -11,7 +11,7 @@ import java.util.UUID;
 public class ActivityFolder {
     private String id;
     private String name;
-    private String sheetType; // ZPH30, ZPH40, ZPH50, ZPH60
+    private String sheetType; // FBZ30, FBZ40, FBZ50, FBZ60
     private List<ScanEntry> scans;
     private long createdAt;
     private String examDate; // Date when the activity was taken
@@ -127,9 +127,9 @@ public class ActivityFolder {
 
     /**
      * Extracts how many items an assessment actually scores from its sheetType
-     * label. Handles the new "ZPH40 (30 Items)" format — where a real ZPH40
+     * label. Handles the new "FBZ40 (30 Items)" format — where a real FBZ40
      * sheet is only being used for its first 30 items — as well as the plain
-     * legacy labels ("ZPH30", "ZPH40", "ZPH50", "ZPH60").
+     * legacy labels ("FBZ30", "FBZ40", "FBZ50", "FBZ60").
      */
     public static int parseItemCountFromSheetType(String sheetType) {
         if (sheetType == null) return 30;
@@ -143,24 +143,24 @@ public class ActivityFolder {
             } catch (NumberFormatException ignored) { }
         }
         switch (sheetType) {
-            case "ZPH60": return 60;
-            case "ZPH50": return 50;
-            case "ZPH40": return 40;
-            case "ZPH30": return 30;
+            case "FBZ60": return 60;
+            case "FBZ50": return 50;
+            case "FBZ40": return 40;
+            case "FBZ30": return 30;
             default: return 30;
         }
     }
 
     /**
-     * Extracts the real, physical template ("ZPH40" or "ZPH60") this
-     * assessment is scanned with. For "ZPH40 (30 Items)" this is "ZPH40" —
+     * Extracts the real, physical template ("FBZ40" or "FBZ60") this
+     * assessment is scanned with. For "FBZ40 (30 Items)" this is "FBZ40" —
      * the paper's real bubble geometry, unaffected by how many items are
      * actually scored on it.
      */
     public static String parseBaseTemplateId(String sheetType) {
-        if (sheetType == null) return "ZPH40";
-        java.util.regex.Matcher m = java.util.regex.Pattern.compile("^(ZPH\\d+)").matcher(sheetType.trim());
-        return m.find() ? m.group(1) : "ZPH40";
+        if (sheetType == null) return "FBZ40";
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("^(FBZ\\d+)").matcher(sheetType.trim());
+        return m.find() ? m.group(1) : "FBZ40";
     }
 
     public String getFormattedDate() {

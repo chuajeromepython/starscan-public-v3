@@ -820,7 +820,7 @@
                                         android:id="@+id/scanCtaSub"
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:text="ZPH30 · 30 items"
+                                        android:text="FBZ30 · 30 items"
                                         android:textColor="#BFDBFE"
                                         android:textSize="13sp" />
 

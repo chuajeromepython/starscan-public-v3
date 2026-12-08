@@ -29,7 +29,7 @@ New Room entity mapped to the `answer_keys` table.
 | [id](file:///c:/Users/maest/AndroidStudioProjects/OMRScanner/app/src/main/java/com/example/omrscanner/dashboard/DashboardDialogs.java#1064-1117) | `TEXT` PK | Short UUID (7 chars), same style as [AssessmentEntity](file:///c:/Users/maest/AndroidStudioProjects/OMRScanner/app/src/main/java/com/example/omrscanner/database/entities/AssessmentEntity.java#15-84) |
 | `name` | `TEXT` | e.g. `"Midterm Science Q1"` |
 | `school_year` | `TEXT` | e.g. `"2025-2026"` |
-| `sheet_type` | `TEXT` | `"ZPH30"` / `"ZPH40"` / `"ZPH50"` / `"ZPH60"` |
+| `sheet_type` | `TEXT` | `"FBZ30"` / `"FBZ40"` / `"FBZ50"` / `"FBZ60"` |
 | `answers` | `TEXT` | Comma-separated: `"A,B,C,D,A,..."` length = numItems |
 | `created_at` | `INTEGER` | epoch millis |
 | `updated_at` | `INTEGER` | epoch millis |

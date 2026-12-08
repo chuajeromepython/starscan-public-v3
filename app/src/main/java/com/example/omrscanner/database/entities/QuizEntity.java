@@ -33,9 +33,9 @@ public class QuizEntity {
     @ColumnInfo(name = "term")
     public String term;
 
-    /** Only "ZPH40" is supported for quizzes. */
+    /** Only "FBZ40" is supported for quizzes. */
     @ColumnInfo(name = "sheet_type")
-    public String sheetType = "ZPH40";
+    public String sheetType = "FBZ40";
 
     @ColumnInfo(name = "exam_date")
     public String examDate;
@@ -63,7 +63,7 @@ public class QuizEntity {
         this.name = name;
         this.term = term;
         this.examDate = examDate;
-        this.sheetType = "ZPH40";
+        this.sheetType = "FBZ40";
         this.createdAt = System.currentTimeMillis();
         this.updatedAt = System.currentTimeMillis();
     }

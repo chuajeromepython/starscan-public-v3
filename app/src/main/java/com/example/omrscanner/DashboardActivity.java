@@ -2079,9 +2079,9 @@ public class DashboardActivity extends AppCompatActivity implements DashboardDia
         }
     }
 
-    /** Picks ZPH40 for n < 41 items, otherwise ZPH60, e.g. 25 -> "ZPH40 (25 Items)". */
+    /** Picks FBZ40 for n < 41 items, otherwise FBZ60, e.g. 25 -> "FBZ40 (25 Items)". */
     private static String buildSheetTypeForItemCount(int n) {
-        String base = n < 41 ? "ZPH40" : "ZPH60";
+        String base = n < 41 ? "FBZ40" : "FBZ60";
         int max = Integer.parseInt(base.substring(3));
         return (n == max) ? base : base + " (" + n + " Items)";
     }
@@ -3118,7 +3118,7 @@ public class DashboardActivity extends AppCompatActivity implements DashboardDia
         addFaqCategory(body, "ASSESSMENTS & ANSWER KEYS");
         addFaqItem(body,
                 "What sheet types are supported?",
-                "ZPH40 (40 items) and ZPH60 (60 items) are the sheet types currently supported when creating an assessment.");
+                "FBZ40 (40 items) and FBZ60 (60 items) are the sheet types currently supported when creating an assessment.");
         addFaqItem(body,
                 "Where do answer keys come from?",
                 "Answer keys are created and stored locally in the app — they are not synced from the STARS website.");
@@ -4141,7 +4141,7 @@ public class DashboardActivity extends AppCompatActivity implements DashboardDia
     }
 
     private void showProModeSheetPicker() {
-        final String[] templateIds = {"ZPH40", "ZPH60"};
+        final String[] templateIds = {"FBZ40", "FBZ60"};
 
         new com.google.android.material.dialog.MaterialAlertDialogBuilder(
                 this, R.style.ThemeOverlay_OMRScanner_Dialog)
@@ -4154,7 +4154,7 @@ public class DashboardActivity extends AppCompatActivity implements DashboardDia
     }
 
     private void showResetProModeDialog() {
-        final String[] templateIds = {"ZPH30", "ZPH40", "ZPH50", "ZPH60"};
+        final String[] templateIds = {"FBZ30", "FBZ40", "FBZ50", "FBZ60"};
         com.example.omrscanner.omr.TemplateManager tm =
                 new com.example.omrscanner.omr.TemplateManager(this);
 
@@ -5379,7 +5379,7 @@ public class DashboardActivity extends AppCompatActivity implements DashboardDia
             List<ActivityFolder> allQuizzesAcrossClasses = new ArrayList<>();
             for (AssessmentListRow r : (tabRows != null ? tabRows : new ArrayList<AssessmentListRow>())) {
                 ActivityFolder f = new ActivityFolder();
-                f.setSheetType(r.sheetType); // "ZPH40 • 1st Term" etc.
+                f.setSheetType(r.sheetType); // "FBZ40 • 1st Term" etc.
                 allQuizzesAcrossClasses.add(f);
             }
 

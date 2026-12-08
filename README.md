@@ -121,9 +121,9 @@ Each teacher's data (classes, assessments, answer keys, quizzes, ECDC marks) is 
 
 ### Supported sheet types
 
-Templates for `ZPH40` and `ZPH60` ship in `app/src/main/assets/templates/` as JSON.
+Templates for `FBZ40` and `FBZ60` ship in `app/src/main/assets/templates/` as JSON.
 
-**In the UI you can currently create assessments with `ZPH40` (40 items) and `ZPH60` (60 items). Quizzes are restricted to `ZPH40`.** The `ZPH30` and `ZPH50` templates exist but are not offered when creating an assessment.
+**In the UI you can currently create assessments with `FBZ40` (40 items) and `FBZ60` (60 items). Quizzes are restricted to `FBZ40`.** The `FBZ30` and `FBZ50` templates exist but are not offered when creating an assessment.
 
 ### Camera modes
 
@@ -245,7 +245,7 @@ In a mass upload, students who have marks but are no longer on the class roster 
 
 ## Quizzes
 
-Quizzes have their own tab and are scanned and graded like assessments (`ZPH40` only), but they are stored **only on the device**. There is no server copy, so a backup is the only way to recover them after uninstalling or changing phones. Quiz scans are kept in separate tables (`quiz_scans`, `quiz_scan_answers`).
+Quizzes have their own tab and are scanned and graded like assessments (`FBZ40` only), but they are stored **only on the device**. There is no server copy, so a backup is the only way to recover them after uninstalling or changing phones. Quiz scans are kept in separate tables (`quiz_scans`, `quiz_scan_answers`).
 
 ---
 

@@ -13,7 +13,7 @@ import org.opencv.imgproc.Imgproc;
  * the bottom-right bubble center of a block -- instead of hand-editing JSON
  * numbers.
  *
- * This is exactly the workflow used to calibrate ZPH40/ZPH60 by hand:
+ * This is exactly the workflow used to calibrate FBZ40/FBZ60 by hand:
  *   1. Detect the 4 ArUco markers in the raw photo.
  *   2. Solve the same homography PerspectiveAligner uses to warp the sheet
  *      into the fixed canonical rectangle.
@@ -23,7 +23,7 @@ import org.opencv.imgproc.Imgproc;
  *   5. start_x/start_y come directly from the transformed top-left point;
  *      dx/dy come from dividing the transformed span by (cols-1)/(rows-1).
  *
- * No rotation term -- both ZPH40 and ZPH60 masters were measured and
+ * No rotation term -- both FBZ40 and FBZ60 masters were measured and
  * confirmed rotation-free (row-to-row x-drift under ~2 template units
  * across all blocks tested). If a future sheet format turns out to have a
  * genuinely rotated block, this model would need a shear term added; it's

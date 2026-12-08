@@ -61,14 +61,14 @@ import android.graphics.RectF;
  * The 4 sheet templates are NOT all the same physical proportions.
  * Checked directly against the template JSONs in assets/templates/:
  *
- *     ZPH30: width=1202  height=900   -> aspect ratio 1.336:1
- *     ZPH40: width=1202  height=900   -> aspect ratio 1.336:1   (same as ZPH30)
- *     ZPH50: width=1611  height=1138  -> aspect ratio 1.415:1
- *     ZPH60: width=1609  height=1134  -> aspect ratio 1.415:1   (same as ZPH50)
+ *     FBZ30: width=1202  height=900   -> aspect ratio 1.336:1
+ *     FBZ40: width=1202  height=900   -> aspect ratio 1.336:1   (same as FBZ30)
+ *     FBZ50: width=1611  height=1138  -> aspect ratio 1.415:1
+ *     FBZ60: width=1609  height=1134  -> aspect ratio 1.415:1   (same as FBZ50)
  *
- * ZPH30/ZPH40 share identical dimensions -> one guide layout safely covers
- * both. ZPH50/ZPH60 share dimensions with EACH OTHER, but not with
- * ZPH30/ZPH40 -> they need their own, separately-tuned layout. A single
+ * FBZ30/FBZ40 share identical dimensions -> one guide layout safely covers
+ * both. FBZ50/FBZ60 share dimensions with EACH OTHER, but not with
+ * FBZ30/FBZ40 -> they need their own, separately-tuned layout. A single
  * universal layout would place the guide boxes at the wrong spot for
  * whichever group it wasn't tuned against.
  *
@@ -79,9 +79,9 @@ import android.graphics.RectF;
  * We're just using a value that's already being passed in — not adding
  * new state or a "detect sheet type first" step.
  *
- * HOW THE ZPH30/40 NUMBERS BELOW WERE DERIVED (NOT GUESSED)
+ * HOW THE FBZ30/40 NUMBERS BELOW WERE DERIVED (NOT GUESSED)
  * -------------------------------------------------------------
- * Ran actual OpenCV contour detection against a real photographed ZPH30
+ * Ran actual OpenCV contour detection against a real photographed FBZ30
  * sheet (not eyeballed) to find the true anchor square centers:
  *
  *     top-left      (790,  1258)
@@ -90,8 +90,8 @@ import android.graphics.RectF;
  *     bottom-right  (3950, 2281)
  *
  * That gives a measured anchor-to-anchor rectangle of ~3148 x 1052 px,
- * i.e. long:short ratio ≈ 2.99:1 (≈ 3:1). Since ZPH40 shares ZPH30's
- * exact dimensions, this same ratio applies to ZPH40 too.
+ * i.e. long:short ratio ≈ 2.99:1 (≈ 3:1). Since FBZ40 shares FBZ30's
+ * exact dimensions, this same ratio applies to FBZ40 too.
  *
  * Converting that ratio into on-screen fractions still requires ONE
  * assumed decision this class can't measure by itself: how much of the
@@ -102,12 +102,12 @@ import android.graphics.RectF;
  * Both are reasonable defaults, NOT measurements — validate against a
  * real on-device camera screenshot before treating these as final.
  *
- * ⚠ ZPH50/ZPH60 NUMBERS ARE STILL PLACEHOLDERS ⚠
+ * ⚠ FBZ50/FBZ60 NUMBERS ARE STILL PLACEHOLDERS ⚠
  * ---------------------------------------------------
- * No real photo of a ZPH50/60 sheet has been measured yet. The values
+ * No real photo of a FBZ50/60 sheet has been measured yet. The values
  * below are a rough placeholder based only on the JSON aspect ratio
  * (1.415:1), NOT verified against an actual printed sheet the way the
- * ZPH30/40 group was. Replace GROUP_WIDE with real measured values
+ * FBZ30/40 group was. Replace GROUP_WIDE with real measured values
  * (same OpenCV-against-a-real-photo method used above) before relying
  * on this group in production — right now it is a best-guess only.
  *
@@ -127,8 +127,8 @@ public final class GuideRegion {
     private GuideRegion() {
     }
 
-    // ── ZPH30 / ZPH40 group ────────────────────────────────────────────
-    // Originally derived from a real photographed ZPH30 sheet via OpenCV
+    // ── FBZ30 / FBZ40 group ────────────────────────────────────────────
+    // Originally derived from a real photographed FBZ30 sheet via OpenCV
     // (see class comment for that method). Then CORRECTED against a real
     // on-device camera screenshot showing the drawn guide boxes next to
     // the actual anchors: the true horizontal spread between left/right
@@ -147,10 +147,10 @@ public final class GuideRegion {
     private static final RectF COMPACT_BR = new RectF(0.628f, 0.798f, 0.718f, 0.868f);
     private static final RectF[] GROUP_COMPACT = {COMPACT_TL, COMPACT_TR, COMPACT_BL, COMPACT_BR};
 
-    // ── ZPH50 / ZPH60 group ────────────────────────────────────────────
+    // ── FBZ50 / FBZ60 group ────────────────────────────────────────────
     // ⚠ PLACEHOLDER — derived only from the JSON aspect ratio (1.415:1),
     // NOT measured against a real printed sheet yet. Re-derive these the
-    // same way the COMPACT group was derived once a real ZPH50/60 photo
+    // same way the COMPACT group was derived once a real FBZ50/60 photo
     // is available, then remove this warning.
     private static final RectF WIDE_TL = new RectF(0.170f, 0.07f, 0.290f, 0.17f);
     private static final RectF WIDE_TR = new RectF(0.710f, 0.07f, 0.830f, 0.17f);
@@ -160,10 +160,10 @@ public final class GuideRegion {
 
     /**
      * Returns the 4 guide boxes (TL, TR, BL, BR order) appropriate for the
-     * given sheet type. Falls back to the COMPACT (ZPH30/40) group for any
+     * given sheet type. Falls back to the COMPACT (FBZ30/40) group for any
      * unrecognized value, since that is the more common/default sheet.
      *
-     * @param sheetType e.g. "ZPH30", "ZPH40", "ZPH50", "ZPH60" — expected
+     * @param sheetType e.g. "FBZ30", "FBZ40", "FBZ50", "FBZ60" — expected
      *                  to come from AssessmentEntity.sheetType, which the
      *                  teacher already chose when creating the assessment,
      *                  before the camera screen ever opens.
@@ -173,11 +173,11 @@ public final class GuideRegion {
             return GROUP_COMPACT;
         }
         switch (sheetType) {
-            case "ZPH50":
-            case "ZPH60":
+            case "FBZ50":
+            case "FBZ60":
                 return GROUP_WIDE;
-            case "ZPH30":
-            case "ZPH40":
+            case "FBZ30":
+            case "FBZ40":
             default:
                 return GROUP_COMPACT;
         }

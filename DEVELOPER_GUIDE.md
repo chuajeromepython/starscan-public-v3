@@ -80,7 +80,7 @@ omrscanner
 
 ### Assets and resources
 
-- `app/src/main/assets/templates/`: `ZPH30.json`, `ZPH40.json`, `ZPH50.json`, `ZPH60.json`
+- `app/src/main/assets/templates/`: `FBZ30.json`, `FBZ40.json`, `FBZ50.json`, `FBZ60.json`
 - `app/src/main/res/`: layouts, drawables, fonts, values, xml
 - `app/src/debug/res/xml/` and `app/src/release/res/xml/`: per-build `network_security_config.xml`
 - `app/res-*` and matching `app/src/main/res-*` folders are **not** wired into Gradle (`app/build.gradle` has no `sourceSets` for them). Treat them as design or staging folders unless you confirm otherwise **(verify)**.
@@ -217,7 +217,7 @@ Capture itself is immediate once the lock conditions are met. There is no extra 
 
 `ResultActivity` forwards `EXTRA_FIXED_MOUNT_MODE` and `EXTRA_TILT_AGNOSTIC_MODE` back to `CameraActivity` on retake, so the chosen mode survives a retake.
 
-The wide guide-square layout used for ZPH50/ZPH60 is marked in code as a placeholder derived from aspect ratio and not measured on a printed sheet. Since the UI offers ZPH60, recalibrate it on a real sheet before relying on it **(verify)**.
+The wide guide-square layout used for FBZ50/FBZ60 is marked in code as a placeholder derived from aspect ratio and not measured on a printed sheet. Since the UI offers FBZ60, recalibrate it on a real sheet before relying on it **(verify)**.
 
 ### Anchor detection
 
@@ -245,7 +245,7 @@ Orientation has two regimes in `TemplateManager`:
 Bubble reading details:
 
 - Question bubbles use `QUESTION_FILL_THRESHOLD = 0.18`. It was lowered from 0.45 after real pencil scans landed as low as 0.21 while blank bubbles stayed under about 0.05. **Older documentation that says 0.45 is outdated.**
-- The LRN block is read separately with a per-template `LnrReadProfile`. The default profile uses 0.45 and compares the winner against the runner-up instead of counting cells over a flat cutoff, so uneven lighting does not create false "double-shaded" columns. ZPH60 has its own profile.
+- The LRN block is read separately with a per-template `LnrReadProfile`. The default profile uses 0.45 and compares the winner against the runner-up instead of counting cells over a flat cutoff, so uneven lighting does not create false "double-shaded" columns. FBZ60 has its own profile.
 - Answers can contain several letters (for example `AC`). Those are flagged in `multiLetterAnswerPositions` and must be resolved before upload.
 
 ---
@@ -256,40 +256,40 @@ All four JSON templates are landscape and have four choices (A to D) per questio
 
 | Template | Size | Questions |
 | --- | --- | --- |
-| `ZPH30` | 1202 x 900 | 30 |
-| `ZPH40` | 1202 x 900 | 40 |
-| `ZPH50` | 1611 x 1138 | 50 |
-| `ZPH60` | 1609 x 1134 | 60 |
+| `FBZ30` | 1202 x 900 | 30 |
+| `FBZ40` | 1202 x 900 | 40 |
+| `FBZ50` | 1611 x 1138 | 50 |
+| `FBZ60` | 1609 x 1134 | 60 |
 
 ### What the UI offers
 
-Only `ZPH40` and `ZPH60` can be chosen when creating an assessment (`ZPH40` only for quizzes). After choosing the sheet, the teacher picks how many items the assessment uses, in steps of five:
+Only `FBZ40` and `FBZ60` can be chosen when creating an assessment (`FBZ40` only for quizzes). After choosing the sheet, the teacher picks how many items the assessment uses, in steps of five:
 
-- `ZPH40`: 5 to 40
-- `ZPH60`: 45 to 60
+- `FBZ40`: 5 to 40
+- `FBZ60`: 45 to 60
 
-The stored `sheetType` string therefore looks like `ZPH40 (30 Items)`. Helpers in `ActivityFolder` parse it:
+The stored `sheetType` string therefore looks like `FBZ40 (30 Items)`. Helpers in `ActivityFolder` parse it:
 
-- `parseBaseTemplateId("ZPH40 (30 Items)")` returns `ZPH40` (the physical bubble geometry)
+- `parseBaseTemplateId("FBZ40 (30 Items)")` returns `FBZ40` (the physical bubble geometry)
 - `parseItemCountFromSheetType(...)` returns `30`
-- plain legacy values such as `ZPH50` still parse for old data
+- plain legacy values such as `FBZ50` still parse for old data
 
 During a scan, `TemplateManager.buildTruncatedTemplate(base, itemCount)` drops trailing question blocks and shortens the boundary block, always keeping the LNR block, so unused bubbles are never read.
 
-`ZPH30` and `ZPH50` still exist as templates and in several parsers, but cannot be selected in the UI.
+`FBZ30` and `FBZ50` still exist as templates and in several parsers, but cannot be selected in the UI.
 
 ### Adding a sheet type
 
 1. Add the JSON under `app/src/main/assets/templates/` and add its name to `TemplateManager.TEMPLATE_FILES`.
 2. Add it to the sheet pickers in `DashboardDialogs` (assessment, quiz and answer key dialogs each have their own list) and decide its item-count range.
 3. Check `ActivityFolder.parseItemCountFromSheetType`, `AssessmentEntity.getNumItems()` and `AnswerKeyEntity.getNumItems()`.
-4. Check `BubbleScanner.resolveLnrReadProfile` (it special-cases ZPH60), `CameraActivity.usesWideGuideGroup`, and the orientation scoring in `TemplateManager`.
+4. Check `BubbleScanner.resolveLnrReadProfile` (it special-cases FBZ60), `CameraActivity.usesWideGuideGroup`, and the orientation scoring in `TemplateManager`.
 5. Confirm the printed sheet carries the ArUco markers for IDs 0 to 3.
 6. Test on real printed sheets.
 
 ### Pro Mode calibration
 
-Under Profile, `ProModeCalibrationActivity` lets a teacher mark two bubble centres per block on a raw photo. `TemplateCalibrator` derives each block's `start_x`, `start_y`, `dx` and `dy` through the same homography `PerspectiveAligner` uses. The result is saved as an **override** in `getFilesDir()/template_overrides/` and fully replaces the bundled template for that ID. "Reset" deletes the override. The bundled asset is never modified. The model has no rotation term, which was confirmed only for ZPH40 and ZPH60.
+Under Profile, `ProModeCalibrationActivity` lets a teacher mark two bubble centres per block on a raw photo. `TemplateCalibrator` derives each block's `start_x`, `start_y`, `dx` and `dy` through the same homography `PerspectiveAligner` uses. The result is saved as an **override** in `getFilesDir()/template_overrides/` and fully replaces the bundled template for that ID. "Reset" deletes the override. The bundled asset is never modified. The model has no rotation term, which was confirmed only for FBZ40 and FBZ60.
 
 ---
 
@@ -446,7 +446,7 @@ Change these only with real printed sheets and real phones.
 | Contour anchor detection | `AnchorDetector`: the five `DetectionProfile` constants |
 | Fixed-mount zoom (currently unreachable) | `CameraActivity`: `FIXED_MOUNT_ZOOM_STEPS`, `FIXED_MOUNT_MISS_THRESHOLD` (6), `FIXED_MOUNT_ZOOM_COOLDOWN_MS` (250) |
 | Question bubble sensitivity | `BubbleScanner.QUESTION_FILL_THRESHOLD` (0.18), `DEFAULT_INNER_MASK_RADIUS_FACTOR` (0.60) |
-| LRN reading | `BubbleScanner`: `DEFAULT_LNR_PROFILE`, `ZPH60_LNR_PROFILE` (threshold, mask radius, winner margin, double-shade thresholds) |
+| LRN reading | `BubbleScanner`: `DEFAULT_LNR_PROFILE`, `FBZ60_LNR_PROFILE` (threshold, mask radius, winner margin, double-shade thresholds) |
 | Block alignment | `GridAligner`: `SEARCH_MARGIN` (40), `MIN_MATCH_SCORE` (0.35), `MAX_MARGIN_SPACING_FRACTION` (0.4) |
 | Orientation and sheet detection | `TemplateManager`: `DETECTION_MIN_SCORE` (0.35), `ROTATION_TIE_MARGIN` (0.015), `MIN_ORIENTATION_CONFIDENCE` (0.28), `REQUIRED_PORTRAIT_ROTATION`, `ARUCO_RESOLVED_CONTENT_ROTATION` |
 | Export image size | `ClassExporter`: `EXPORT_IMAGE_TARGET_BYTES` (100 KB), `EXPORT_IMAGE_MIN_EDGE_PX` (900) |
@@ -484,7 +484,7 @@ Found while auditing the code. Roughly ordered by how likely they are to bite.
 4. **No authentication on requests.** The client sends a self-declared `user_id` or class ID. Confirm the server verifies ownership. The stored `passKey` is unused.
 5. **Beta gate disabled.** `MainActivity` always opens the dashboard. The checker's comment says April 5 but the code sets April 30, 2026. Decide whether the gate should return.
 6. **Release builds need HTTPS.** QR hosts without a scheme become `http://`, which a release build blocks.
-7. **Unverified orientation constants.** `ARUCO_RESOLVED_CONTENT_ROTATION` (marked `TODO verify`), `MIN_ORIENTATION_CONFIDENCE` (two samples per template), `REQUIRED_TILT_ROTATION` (not verified on device), and the wide guide-square layout for ZPH50/ZPH60.
+7. **Unverified orientation constants.** `ARUCO_RESOLVED_CONTENT_ROTATION` (marked `TODO verify`), `MIN_ORIENTATION_CONFIDENCE` (two samples per template), `REQUIRED_TILT_ROTATION` (not verified on device), and the wide guide-square layout for FBZ50/FBZ60.
 8. **Scans need a synced roster.** A scan is rejected if its LRN is not in `student_lrn` for the class. Offline-first use before the first student sync will fail at save time.
 9. **Callbacks run off the main thread**, and each `OMRRepository` instance has its own executor.
 10. **Restore is not atomic.** An error mid-restore can leave partial data.
@@ -510,9 +510,9 @@ There are only the two Android template tests (`ExampleUnitTest`, `ExampleInstru
 
 Run after any change to the scan pipeline, templates, database or export code.
 
-1. Scan a ZPH40 and a ZPH60 sheet in **both** camera modes. Capture should trigger without a manual tap, and the overlay boxes should match the visible anchors.
+1. Scan a FBZ40 and a FBZ60 sheet in **both** camera modes. Capture should trigger without a manual tap, and the overlay boxes should match the visible anchors.
 2. Scan a sheet upside down in "Handheld" mode and confirm the result is still aligned.
-3. Try a truncated assessment (for example ZPH40 with 30 items) and confirm trailing blocks are not read.
+3. Try a truncated assessment (for example FBZ40 with 30 items) and confirm trailing blocks are not read.
 4. LRN: confirm undetected and double-shaded digits are flagged, and that a wrong LRN is blocked with the "not recognized" dialog.
 5. Mark two bubbles on one question. Save must stay blocked until you fix or defer it, and upload must refuse while it is unresolved.
 6. Score appears when a key is linked before saving, and re-grades when linked afterward.

@@ -495,7 +495,7 @@ public class DashboardDialogs {
         root.addView(dateInput);
 
         root.addView(ui.createFieldLabel("OMR SHEET TYPE"));
-        String[][] sheetTypes = {{"ZPH40","40 Items"},{"ZPH60","60 Items"}};
+        String[][] sheetTypes = {{"FBZ40","40 Items"},{"FBZ60","60 Items"}};
         final String[] selectedType = {null};
         final int[] selectedTypeIdx = {-1};
 
@@ -883,7 +883,7 @@ public class DashboardDialogs {
     }
 
     // ─────────────────────────────────────────────────────────────
-    // New / Edit / Delete QUIZ (local-only, ZPH40 only)
+    // New / Edit / Delete QUIZ (local-only, FBZ40 only)
     // ─────────────────────────────────────────────────────────────
 
     private static final String[] QUIZ_TERMS = {"1st Term", "2nd Term", "3rd Term"};
@@ -926,10 +926,10 @@ public class DashboardDialogs {
         return buttons;
     }
 
-    /** Sheet type selector restricted to ZPH40 — same item-count sub-picker as assessments. */
+    /** Sheet type selector restricted to FBZ40 — same item-count sub-picker as assessments. */
     private TextView[] buildQuizSheetTypeRow(LinearLayout root, String preselectedSheetType, java.util.function.Consumer<String> onChange) {
         root.addView(ui.createFieldLabel("OMR SHEET TYPE *"));
-        String[][] sheetTypes = {{"ZPH40", "40 Items"}};
+        String[][] sheetTypes = {{"FBZ40", "40 Items"}};
 
         LinearLayout typeRow = new LinearLayout(activity);
         typeRow.setOrientation(LinearLayout.HORIZONTAL);
@@ -980,7 +980,7 @@ public class DashboardDialogs {
         root.addView(typeRow);
 
         if (preselectedSheetType != null) {
-            typeButtons[0].setText("ZPH40\n(" + ActivityFolder.parseItemCountFromSheetType(preselectedSheetType) + " Items)");
+            typeButtons[0].setText("FBZ40\n(" + ActivityFolder.parseItemCountFromSheetType(preselectedSheetType) + " Items)");
             selectedIdx[0] = 0;
             onChange.accept(preselectedSheetType);
         }
@@ -1484,10 +1484,10 @@ public class DashboardDialogs {
         root.addView(syPicker);
 
         root.addView(ui.createFieldLabel("OMR SHEET TYPE"));
-        String[][] sheetTypes = {{"ZPH40","40 Items"},{"ZPH60","60 Items"}};
+        String[][] sheetTypes = {{"FBZ40","40 Items"},{"FBZ60","60 Items"}};
 
         // If a default assessment was passed in, inherit its exact label
-        // (e.g. "ZPH40 (30 Items)") rather than resetting it.
+        // (e.g. "FBZ40 (30 Items)") rather than resetting it.
         String initType = null;
         if (defaultAct != null && defaultAct.getSheetType() != null) {
             initType = defaultAct.getSheetType();
@@ -1698,7 +1698,7 @@ public class DashboardDialogs {
         // Sheet type is always read-only here (changing it invalidates existing answers)
         root.addView(ui.createFieldLabel("OMR SHEET TYPE (locked)"));
         TextView sheetInfo = new TextView(activity);
-        String st = key.sheetType != null ? key.sheetType : "ZPH30";
+        String st = key.sheetType != null ? key.sheetType : "FBZ30";
         int numItems = key.getNumItems();
         sheetInfo.setText(st + " — " + numItems + " Items");
         sheetInfo.setTextSize(14);
@@ -1980,8 +1980,8 @@ public class DashboardDialogs {
      * within [rangeStart, rangeEnd], starting at the first multiple of five
      * at or above rangeStart.
      *
-     * e.g. ZPH40 covers items 1-40  -> 5, 10, 15, 20, 25, 30, 35, 40
-     *      ZPH60 continues on from ZPH40 and covers items 41-60
+     * e.g. FBZ40 covers items 1-40  -> 5, 10, 15, 20, 25, 30, 35, 40
+     *      FBZ60 continues on from FBZ40 and covers items 41-60
      *                                 -> 45, 50, 55, 60
      */
     private List<Integer> generateItemCountOptions(int rangeStart, int rangeEnd) {
@@ -1999,7 +1999,7 @@ public class DashboardDialogs {
     /**
      * Shows a card grid of item-count options (multiples of five, bounded to
      * this template's actual item range) so the user can choose how many
-     * items this assessment/answer key actually uses — e.g. real ZPH40
+     * items this assessment/answer key actually uses — e.g. real FBZ40
      * paper, but only the first 30 items count.
      */
     private void promptItemCount(String baseTemplateId, int rangeStart, int rangeEnd, java.util.function.Consumer<Integer> onChosen) {

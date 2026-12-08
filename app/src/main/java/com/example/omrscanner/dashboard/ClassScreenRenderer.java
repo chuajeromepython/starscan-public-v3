@@ -140,12 +140,12 @@ public class ClassScreenRenderer {
                                     List<ActivityFolder> activities, String selectedSheetFilter,
                                     java.util.function.Consumer<String> onTabSelected) {
 
-        int countZPH40 = 0, countZPH60 = 0;
+        int countFBZ40 = 0, countFBZ60 = 0;
         if (activities != null) {
             for (ActivityFolder act : activities) {
                 switch (ActivityFolder.parseBaseTemplateId(act.getSheetType())) {
-                    case "ZPH40": countZPH40++; break;
-                    case "ZPH60": countZPH60++; break;
+                    case "FBZ40": countFBZ40++; break;
+                    case "FBZ60": countFBZ60++; break;
                 }
             }
         }
@@ -153,8 +153,8 @@ public class ClassScreenRenderer {
 
         Object[][] tabs = {
                 {"All",   null,    totalCount},
-                {"ZPH40", "ZPH40", countZPH40},
-                {"ZPH60", "ZPH60", countZPH60},
+                {"FBZ40", "FBZ40", countFBZ40},
+                {"FBZ60", "FBZ60", countFBZ60},
         };
 
         renderPillRow(tabContainer, tabs, selectedSheetFilter, onTabSelected);
@@ -217,8 +217,8 @@ public class ClassScreenRenderer {
 
     /**
      * Populates the sheet-type tab row above the ALL ANSWER KEYS list.
-     * Tallies whatever sheet types are actually present (ZPH30/40/50/60), unlike
-     * buildClassSheetTabs which only distinguishes ZPH40/ZPH60 for assessments.
+     * Tallies whatever sheet types are actually present (FBZ30/40/50/60), unlike
+     * buildClassSheetTabs which only distinguishes FBZ40/FBZ60 for assessments.
      * @param onTabSelected called with the selected filterValue (null = All)
      */
     public void buildAnswerKeySheetTabs(LinearLayout tabContainer,

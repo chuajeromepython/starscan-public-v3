@@ -36,7 +36,7 @@ import java.util.Map;
  *   TemplateManager tm = new TemplateManager(context);
  *
  *   // After perspective-warping the sheet image:
- *   String type = tm.detectSheetType(warpedBitmap);   // "ZPH30", "ZPH40", "ZPH50", or "ZPH60"
+ *   String type = tm.detectSheetType(warpedBitmap);   // "FBZ30", "FBZ40", "FBZ50", or "FBZ60"
  *   OmrTemplate tpl = tm.getTemplate(type);
  *
  *   // Get bubble centers mapped to the bitmap's actual pixel size:
@@ -49,10 +49,10 @@ import java.util.Map;
  * template-match the first question block of each candidate template against
  * the warped image.  The template with the highest match score wins.
  * <ul>
- *   <li><b>ZPH30 / ZPH40</b> — Questions start high (y ~ 247). On a ZPH50/60
+ *   <li><b>FBZ30 / FBZ40</b> — Questions start high (y ~ 247). On a FBZ50/60
  *       sheet this region is blank, so the match score will be very low.</li>
- *   <li><b>ZPH50 / ZPH60</b> — Questions start low (y ~ 650).  ZPH60 has
- *       a 6th column (start_x ~ 1409) that ZPH50 lacks, giving it a
+ *   <li><b>FBZ50 / FBZ60</b> — Questions start low (y ~ 650).  FBZ60 has
+ *       a 6th column (start_x ~ 1409) that FBZ50 lacks, giving it a
  *       distinct match signature.</li>
  * </ul>
  */
@@ -74,14 +74,14 @@ public class TemplateManager {
 
     // ── Template file names ──────────────────────────────────────────────────
     private static final String[] TEMPLATE_FILES = {
-            "ZPH30.json", "ZPH40.json", "ZPH50.json", "ZPH60.json"
+            "FBZ30.json", "FBZ40.json", "FBZ50.json", "FBZ60.json"
     };
 
     // ── Alignment-based detection thresholds ───────────────────────────────
     /**
      * Minimum template-match score for a template to be considered a valid
      * candidate during sheet detection.  If no template exceeds this, the
-     * detector falls back to "ZPH50".
+     * detector falls back to "FBZ50".
      */
     private static final double DETECTION_MIN_SCORE = 0.35;
     /**
@@ -93,8 +93,8 @@ public class TemplateManager {
     // CameraActivity's updateTiltGate / REQUIRED_TILT_ROTATION). Confirmed by
     // direct comparison of right-side-up vs. deliberately upside-down captures
     // on both physical sheets:
-    //   ZPH40: correct=0.534  upside-down=0.236
-    //   ZPH60: correct=0.305  upside-down=0.218
+    //   FBZ40: correct=0.534  upside-down=0.236
+    //   FBZ60: correct=0.305  upside-down=0.218
     // CCW is the correct answer for both, and CW is only ever a good score
     // when the sheet itself was placed upside down — i.e. testing CW is
     // actively harmful, not just redundant.
@@ -142,7 +142,7 @@ public class TemplateManager {
      * light source can wash out a printed bubble's outline just as easily
      * as it washes out a graphite fill mark (see BubbleScanner's matching
      * fix) — a weak/inconsistent circle edge means a weaker matchTemplate
-     * peak, which is exactly what eats into ZPH60's already thin
+     * peak, which is exactly what eats into FBZ60's already thin
      * correct-vs-wrong score margin (see MIN_ORIENTATION_CONFIDENCE comment
      * above). Same clip limit / tile size as BubbleScanner for consistency.
      */
@@ -320,7 +320,7 @@ public class TemplateManager {
     /**
      * Retrieve a loaded template by ID.
      *
-     * @param templateId e.g. "ZPH30"
+     * @param templateId e.g. "FBZ30"
      * @return the template, or null if not found
      */
     public OmrTemplate getTemplate(String templateId) {
@@ -328,12 +328,12 @@ public class TemplateManager {
     }
 
     /**
-     * Builds a scan-ready copy of a real template (ZPH40/ZPH60) trimmed to
+     * Builds a scan-ready copy of a real template (FBZ40/FBZ60) trimmed to
      * only the first {@code itemCount} questions. Trailing question blocks
      * are dropped entirely, and the boundary block is shortened, so the
      * scanner never measures bubbles the assessment doesn't use. The LNR
      * block is always kept whole. templateId is preserved from the base
-     * template so LNR-profile lookups (e.g. ZPH60's special read profile)
+     * template so LNR-profile lookups (e.g. FBZ60's special read profile)
      * still apply correctly.
      */
     public OmrTemplate buildTruncatedTemplate(String baseTemplateId, int itemCount) {
@@ -407,12 +407,12 @@ public class TemplateManager {
      * translation / scale shifts that remain after perspective warping.</p>
      *
      * @param bitmap the perspective-warped sheet image (any resolution)
-     * @return template ID string: "ZPH30", "ZPH40", "ZPH50", or "ZPH60"
+     * @return template ID string: "FBZ30", "FBZ40", "FBZ50", or "FBZ60"
      */
     public String detectSheetType(Bitmap bitmap) {
         if (bitmap == null) {
-            Log.e(TAG, "detectSheetType: bitmap is null, defaulting to ZPH50");
-            return "ZPH50";
+            Log.e(TAG, "detectSheetType: bitmap is null, defaulting to FBZ50");
+            return "FBZ50";
         }
 
         int bw = bitmap.getWidth();
@@ -429,7 +429,7 @@ public class TemplateManager {
 
         GridAligner aligner = new GridAligner();
 
-        String bestId = "ZPH50";   // fallback
+        String bestId = "FBZ50";   // fallback
         double bestScore = -1.0;
 
         // Try every loaded template and keep the highest score
@@ -473,7 +473,7 @@ public class TemplateManager {
     public static class OrientationResult {
         /** The bitmap rotated to match the template's coordinate system. */
         public final Bitmap orientedBitmap;
-        /** The detected template ID (e.g. "ZPH30"). */
+        /** The detected template ID (e.g. "FBZ30"). */
         public final String templateId;
         /** The alignment score that won the detection. */
         public final double score;
@@ -538,7 +538,7 @@ public class TemplateManager {
      */
     private RotationDecision chooseRotationCandidate(List<RotationCandidate> candidates) {
         if (candidates == null || candidates.isEmpty()) {
-            return new RotationDecision(new RotationCandidate(-1, "ZPH50", 0.0), null, false, 0.0);
+            return new RotationDecision(new RotationCandidate(-1, "FBZ50", 0.0), null, false, 0.0);
         }
 
         // 0 vs 180 disambiguation: headerScore (70% of the blended score)
@@ -595,8 +595,8 @@ public class TemplateManager {
     /**
      * Fraction of the page height, from the top, that should be blank on this
      * specific template. Derived from the template's topmost block (min
-     * start_y), not hardcoded -- ZPH30/40 keep LNR beside the questions (blank
-     * area ~20% of height), while ZPH50/60 place LNR near the top instead
+     * start_y), not hardcoded -- FBZ30/40 keep LNR beside the questions (blank
+     * area ~20% of height), while FBZ50/60 place LNR near the top instead
      * (blank area only ~5-8% of height, just above the LNR block).
      */
     private double computeHeaderFraction(OmrTemplate tpl) {
@@ -711,7 +711,7 @@ public class TemplateManager {
     public OrientationResult detectAndOrient(Bitmap warpedBitmap, boolean arucoResolved) {
         if (warpedBitmap == null) {
             Log.e(TAG, "detectAndOrient: bitmap is null");
-            return new OrientationResult(warpedBitmap, "ZPH50", 0.0, false);
+            return new OrientationResult(warpedBitmap, "FBZ50", 0.0, false);
         }
 
         int w = warpedBitmap.getWidth();
@@ -794,7 +794,7 @@ public class TemplateManager {
             int cw = candidate.cols();
             int ch = candidate.rows();
 
-            String rotationBestTemplateId = "ZPH50";
+            String rotationBestTemplateId = "FBZ50";
             double rotationBestScore = -1.0;
             double rotationBestBubbleScore = -1.0;
 
@@ -890,7 +890,7 @@ public class TemplateManager {
      *
      * @param warpedBitmap the perspective-aligned bitmap
      * @param templateId   the template ID pre-selected by the user
-     *                     (e.g. "ZPH30")
+     *                     (e.g. "FBZ30")
      * @return an {@link OrientationResult} with the correctly rotated bitmap
      */
     public OrientationResult detectAndOrientWithTemplate(Bitmap warpedBitmap, String templateId) {

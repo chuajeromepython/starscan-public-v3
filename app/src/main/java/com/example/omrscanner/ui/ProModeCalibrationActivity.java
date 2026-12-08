@@ -201,7 +201,7 @@ public class ProModeCalibrationActivity extends AppCompatActivity {
                 return;
             }
 
-            // Every ZPH template so far is landscape (width > height); this
+            // Every FBZ template so far is landscape (width > height); this
             // must match how PerspectiveAligner.alignPerspective is called
             // for ArUco-identity-resolved anchors during real scanning, or
             // calibration and scanning will disagree about the coordinate

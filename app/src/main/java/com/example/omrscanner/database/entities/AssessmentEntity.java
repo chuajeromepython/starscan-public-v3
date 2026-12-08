@@ -29,7 +29,7 @@ public class AssessmentEntity {
   public String name;
 
   @ColumnInfo(name = "sheet_type")
-  public String sheetType; // "ZPH30", "ZPH40", "ZPH50", "ZPH60"
+  public String sheetType; // "FBZ30", "FBZ40", "FBZ50", "FBZ60"
 
   @ColumnInfo(name = "exam_date")
   public String examDate;

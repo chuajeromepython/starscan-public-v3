@@ -19,12 +19,12 @@ import java.util.Map;
  * <h3>CSV format</h3>
  * <pre>
  * Timestamp,TemplateID,LNR,Q1,Q2,Q3,...,Qn
- * 2026-02-12 14:30:05,ZPH30,123456789012,A,B,,C,AC,...
+ * 2026-02-12 14:30:05,FBZ30,123456789012,A,B,,C,AC,...
  * </pre>
  *
  * <ul>
  *   <li>Timestamp — ISO-style date/time of the scan</li>
- *   <li>TemplateID — detected sheet type (ZPH30 / ZPH40 / ZPH50 / ZPH60)</li>
+ *   <li>TemplateID — detected sheet type (FBZ30 / FBZ40 / FBZ50 / FBZ60)</li>
  *   <li>LNR — 12-digit student ID</li>
  *   <li>Q1..Qn — detected answer letters per question (blank if none detected,
  *       multi-letter like "AC" if multiple bubbles filled)</li>

@@ -222,11 +222,11 @@ public class CameraActivity extends AppCompatActivity {
     private static final float[] GUIDE_CENTER_X_FRACTION_LANDSCAPE = {0.12f, 0.88f, 0.12f, 0.88f};
     private static final float[] GUIDE_CENTER_Y_FRACTION_LANDSCAPE = {0.20f, 0.20f, 0.80f, 0.80f};
 
-    // ZPH50/ZPH60 group ("WIDE") — ZPH50/60 sheets are physically larger
-    // and a different aspect ratio (1.415:1) than ZPH30/40 (1.336:1), so
-    // the COMPACT boxes above never land on a ZPH60 sheet's real anchors.
+    // FBZ50/FBZ60 group ("WIDE") — FBZ50/60 sheets are physically larger
+    // and a different aspect ratio (1.415:1) than FBZ30/40 (1.336:1), so
+    // the COMPACT boxes above never land on a FBZ60 sheet's real anchors.
     // ⚠ PLACEHOLDER — derived only from the JSON aspect ratio, NOT yet
-    // measured against a real printed ZPH50/60 sheet the way COMPACT was.
+    // measured against a real printed FBZ50/60 sheet the way COMPACT was.
     // Recalibrate against a real device photo before relying on this in
     // production. Portrait layout.
     private static final float[] GUIDE_CENTER_X_FRACTION_PORTRAIT_WIDE = {0.08f, 0.92f, 0.08f, 0.92f};
@@ -1543,7 +1543,7 @@ public class CameraActivity extends AppCompatActivity {
     /** Sheet types that use the WIDE guide-square group instead of COMPACT. */
     private static boolean usesWideGuideGroup(@Nullable String sheetType) {
         String base = com.example.omrscanner.models.ActivityFolder.parseBaseTemplateId(sheetType);
-        return "ZPH50".equals(base) || "ZPH60".equals(base);
+        return "FBZ50".equals(base) || "FBZ60".equals(base);
     }
 
     // ─────────────────────────────────────────────────────────────
