@@ -493,6 +493,51 @@ public class ClassScreenRenderer {
     // Activity card
     // ─────────────────────────────────────────────────────────────
 
+
+    /**
+     * Builds the small pill showing an assessment's type. Matching is case-insensitive
+     * because synced values come from the server while locally-created ones use the
+     * dialog's "Diagnostic" / "Summative" / "Term" labels.
+     *
+     * @return the badge, or null when there is no type to show (e.g. quizzes, or older
+     *         assessments created before the type field existed)
+     */
+    private TextView createAssessmentTypeBadge(String rawType) {
+        if (rawType == null || rawType.trim().isEmpty()) return null;
+        String t = rawType.trim();
+
+        String label, textColor, fillColor, strokeColor;
+        if ("diagnostic".equalsIgnoreCase(t)) {
+            label = "Diagnostic"; textColor = "#B45309"; fillColor = "#FFFBEB"; strokeColor = "#FDE68A";
+        } else if ("summative".equalsIgnoreCase(t)) {
+            label = "Summative"; textColor = "#6D28D9"; fillColor = "#F5F3FF"; strokeColor = "#DDD6FE";
+        } else if ("term".equalsIgnoreCase(t)) {
+            label = "Term"; textColor = "#0F766E"; fillColor = "#F0FDFA"; strokeColor = "#99F6E4";
+        } else {
+            // Unknown value from the server — still show it, in neutral colours.
+            label = Character.toUpperCase(t.charAt(0)) + t.substring(1);
+            textColor = "#475569"; fillColor = "#F1F5F9"; strokeColor = "#E2E8F0";
+        }
+
+        TextView badge = new TextView(activity);
+        badge.setText(label);
+        badge.setTextColor(Color.parseColor(textColor));
+        badge.setTextSize(10);
+        badge.setTypeface(null, Typeface.BOLD);
+        badge.setSingleLine(true);
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(Color.parseColor(fillColor));
+        bg.setCornerRadius(ui.dp(8));
+        bg.setStroke(ui.dp(1), Color.parseColor(strokeColor));
+        badge.setBackground(bg);
+        badge.setPadding(ui.dp(8), ui.dp(2), ui.dp(8), ui.dp(2));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.leftMargin = ui.dp(8);
+        badge.setLayoutParams(lp);
+        return badge;
+    }
+
     /**
      * @param onEdit   called when Edit is tapped
      * @param onDelete called when Delete is tapped
@@ -555,11 +600,25 @@ public class ClassScreenRenderer {
         sub.setText("Sheet: " + row.sheetType);
         sub.setTextColor(Color.parseColor("#64748B"));
         sub.setTextSize(12);
-        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
+
+        // Sheet label + assessment-type badge (Diagnostic / Summative / Term) on one line.
+        // Applies to both synced and locally-created assessments; quizzes have no type, so
+        // no badge is drawn for them.
+        LinearLayout subRow = new LinearLayout(activity);
+        subRow.setOrientation(LinearLayout.HORIZONTAL);
+        // Baseline-align (top gravity) so the badge text sits on the same line as the
+        // "Sheet: ..." text. CENTER_VERTICAL would disable baseline alignment.
+        subRow.setGravity(Gravity.TOP | Gravity.START);
+        subRow.setBaselineAligned(true);
+        LinearLayout.LayoutParams subRowLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        slp.topMargin = ui.dp(4);
-        sub.setLayoutParams(slp);
-        leftCol.addView(sub);
+        subRowLp.topMargin = ui.dp(4);
+        subRow.setLayoutParams(subRowLp);
+        subRow.addView(sub);
+
+        TextView typeBadge = createAssessmentTypeBadge(row.assessmentType);
+        if (typeBadge != null) subRow.addView(typeBadge);
+        leftCol.addView(subRow);
         header.addView(leftCol);
 
         android.util.TypedValue menuBgValue = new android.util.TypedValue();

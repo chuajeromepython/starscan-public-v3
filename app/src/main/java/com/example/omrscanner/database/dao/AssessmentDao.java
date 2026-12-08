@@ -80,7 +80,7 @@ public interface AssessmentDao {
   List<AssessmentEntity> getByAnswerKeyId(String keyId);
 
   @Query("SELECT a.id AS id, a.class_id AS classId, a.name AS name, "
-          + "a.sheet_type AS sheetType, a.exam_date AS examDate, "
+          + "a.sheet_type AS sheetType, a.assessment_type AS assessmentType, a.exam_date AS examDate, "
           + "a.exam_date_epoch AS examDateEpoch, a.created_at AS createdAt, "
           + "a.answer_key_id AS answerKeyId, ak.name AS answerKeyName, "
           + "(c.grade || ' \u2014 ' || c.section) AS className, "
@@ -113,7 +113,7 @@ public interface AssessmentDao {
                                               String search, String sortKey);
 
   @Query("SELECT a.id AS id, a.class_id AS classId, a.name AS name, "
-          + "a.sheet_type AS sheetType, a.exam_date AS examDate, "
+          + "a.sheet_type AS sheetType, a.assessment_type AS assessmentType, a.exam_date AS examDate, "
           + "a.exam_date_epoch AS examDateEpoch, a.created_at AS createdAt, "
           + "a.answer_key_id AS answerKeyId, ak.name AS answerKeyName, "
           + "(c.grade || ' \u2014 ' || c.section) AS className, "

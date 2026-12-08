@@ -18,6 +18,11 @@ public class AssessmentListRow {
   @ColumnInfo(name = "sheetType")
   public String sheetType;
 
+  /** Nullable: "Diagnostic", "Summative" or "Term" (set locally or synced from the server).
+   *  Always null for quizzes, which have no assessment type. */
+  @ColumnInfo(name = "assessmentType")
+  public String assessmentType;
+
   @ColumnInfo(name = "examDate")
   public String examDate;
 

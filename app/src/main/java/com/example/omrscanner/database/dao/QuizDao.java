@@ -43,7 +43,7 @@ public interface QuizDao {
      *  renders quiz rows with zero changes. sheetType is formatted as
      *  "FBZ40 • 1st Term" so the term shows in the card subtitle. */
     @Query("SELECT q.id AS id, q.class_id AS classId, q.name AS name, "
-            + "(q.sheet_type || ' \u2022 ' || q.term) AS sheetType, q.exam_date AS examDate, "
+            + "(q.sheet_type || ' \u2022 ' || q.term) AS sheetType, NULL AS assessmentType, q.exam_date AS examDate, "
             + "q.exam_date_epoch AS examDateEpoch, q.created_at AS createdAt, "
             + "q.answer_key_id AS answerKeyId, ak.name AS answerKeyName, "
             + "(c.grade || ' \u2014 ' || c.section) AS className, "
